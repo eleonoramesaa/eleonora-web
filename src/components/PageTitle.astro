@@ -1,0 +1,12 @@
+---
+/** The page's big pixel title graphic. The image's alt text is the page heading. */
+interface Props { src: string; alt: string; height?: number }
+const { src, alt, height = 96 } = Astro.props;
+---
+<h1 class="page-title"><img class="px" src={src} alt={alt} style={`height:${height}px`} /></h1>
+
+<style>
+  .page-title { text-align: center; margin: 4px 0 18px; }
+  .page-title img { width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 4px 0 rgb(255 255 255 / .7)); }
+  @media (max-width: 560px) { .page-title img { height: auto !important; max-height: 80px; } }
+</style>

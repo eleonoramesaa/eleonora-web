@@ -1,0 +1,24 @@
+---
+/** Spotify embed. Takes any open.spotify.com link from profile.md; shows a placeholder if empty. */
+interface Props { url: string }
+const { url } = Astro.props;
+const m = url.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist)\/([A-Za-z0-9]+)/);
+const embed = m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0` : '';
+---
+{embed ? (
+  <iframe
+    title="Eleonora's Spotify playlist"
+    src={embed}
+    width="100%"
+    height="152"
+    loading="lazy"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    style="border:0;border-radius:12px;display:block"
+  ></iframe>
+) : (
+  <p class="soon">♫ playlist coming soon ♫</p>
+)}
+
+<style>
+  .soon { text-align: center; font-size: 14px; color: var(--ink-soft); margin: 0; padding: 18px 0; }
+</style>

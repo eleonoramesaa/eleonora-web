@@ -1,0 +1,18 @@
+---
+/** Thumbnail strip. Clicking a photo opens it in the shared lightbox (see Lightbox.astro). Empty `src` = placeholder tile. */
+interface Props { photos: { src: string; alt: string }[]; placeholders?: number; wide?: boolean }
+const { photos, placeholders = 0, wide = false } = Astro.props;
+const empties = Math.max(0, placeholders - photos.length);
+---
+<div class:list={['thumbs', { wide }]}>
+  {photos.map((p) =>
+    p.src ? (
+      <button type="button" class="thumb" data-full={p.src} data-alt={p.alt} aria-label={`Open photo: ${p.alt}`}>
+        <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+      </button>
+    ) : (
+      <div class="thumb empty" role="img" aria-label={p.alt}>photo<br />coming soon ♡</div>
+    ),
+  )}
+  {Array.from({ length: empties }).map(() => <div class="thumb empty" aria-hidden="true">photo<br />coming soon ♡</div>)}
+</div>

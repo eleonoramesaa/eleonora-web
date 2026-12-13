@@ -1,0 +1,37 @@
+---
+/** Sparkle cursor trail in the site palette. Off for reduced motion and touch-only devices. */
+---
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  if (!reduce && fine) {
+    const colors = ['#fa60b3', '#bb60be', '#39dbfd', '#fff13f', '#efb696', '#ffffff'];
+    let last = 0;
+    document.addEventListener('pointermove', (e) => {
+      const now = performance.now();
+      if (now - last < 40) return;
+      last = now;
+      const s = document.createElement('span');
+      s.className = 'sparkle';
+      s.setAttribute('aria-hidden', 'true');
+      const size = 8 + Math.random() * 8;
+      s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;width:${size}px;height:${size}px;` +
+        `background:${colors[(Math.random() * colors.length) | 0]};` +
+        `--dx:${(Math.random() - 0.5) * 30}px;--dy:${12 + Math.random() * 24}px`;
+      document.body.appendChild(s);
+      s.addEventListener('animationend', () => s.remove());
+    }, { passive: true });
+  }
+</script>
+
+<style is:global>
+  .sparkle {
+    position: fixed; pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: sparkle-fade .8s ease-out forwards;
+  }
+  @keyframes sparkle-fade {
+    to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.3) rotate(90deg); }
+  }
+</style>

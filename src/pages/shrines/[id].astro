@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import Frame from '../../layouts/Frame.astro';
+import Panel from '../../components/Panel.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Photos from '../../components/Photos.astro';
+
+export async function getStaticPaths() {
+  const shrines = await getCollection('shrines');
+  return shrines.map((s) => ({ params: { id: s.id }, props: { shrine: s } }));
+}
+const { shrine } = Astro.props;
+const { Content } = await render(shrine);
+const s = shrine.data;
+---
+<Frame title={`${s.name} shrine`} description={`A shrine to ${s.name}: ${s.tagline}.`}>
+  <PageTitle src="/img/title-shrines.png" alt={`Shrines: ${s.name}`} height={84} />
+  <p class="name">✿ {s.name} ✿</p>
+
+  <Panel title="about"><div class="prose"><Content /></div></Panel>
+
+  <Panel title="gallery">
+    <Photos photos={s.gallery} placeholders={3} wide />
+  </Panel>
+
+  <Panel title="links">
+    {s.links.length > 0
+      ? <p>{s.links.map((l) => <a class="pbtn blue" href={l.href} rel="noopener">{l.label} ↗</a>)}</p>
+      : <p class="meta">links coming soon ♡</p>}
+  </Panel>
+
+  <p class="back"><a class="pbtn" href="/shrines">← all shrines</a></p>
+</Frame>
+
+<style>
+  .name { text-align: center; font-size: 26px; font-weight: 700; color: var(--heading); margin: -6px 0 10px;
+    text-shadow: 0 2px 0 #fff; }
+  .prose :global(p) { margin: 0 0 10px; }
+  .back { text-align: center; }
+</style>

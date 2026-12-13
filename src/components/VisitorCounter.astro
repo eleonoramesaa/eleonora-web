@@ -1,0 +1,34 @@
+---
+/** Real visitor counter: counts once per browser session via /api/visits, then shows the total. */
+---
+<div class="counter" aria-live="polite">
+  <p class="label">you are visitor</p>
+  <p class="digits" id="visits" aria-label="Visitor count loading">------</p>
+</div>
+
+<script>
+  const el = document.getElementById('visits')!;
+  const KEY = 'ec-counted';
+  const counted = sessionStorage.getItem(KEY) === '1';
+  fetch('/api/visits', { method: counted ? 'GET' : 'POST' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(({ count }: { count: number }) => {
+      if (!counted) sessionStorage.setItem(KEY, '1');
+      const s = String(count).padStart(6, '0');
+      el.textContent = s;
+      el.setAttribute('aria-label', `Visitor number ${count}`);
+    })
+    .catch(() => el.setAttribute('aria-label', 'Visitor count unavailable'));
+</script>
+
+<style>
+  .counter { text-align: center; }
+  .label { margin: 0 0 6px !important; font-size: 14px; }
+  .digits {
+    display: inline-block; margin: 0 !important;
+    font: 700 24px/1 var(--font); letter-spacing: 4px;
+    color: #fff; background: #5a1f5c; padding: 6px 8px 6px 12px;
+    box-shadow: 0 0 0 2px var(--line), 0 0 0 4px #fff, 0 0 0 6px var(--line);
+    text-shadow: 0 0 6px var(--pink);
+  }
+</style>

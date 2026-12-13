@@ -1,0 +1,12 @@
+---
+/** A pink pixel panel with corner brackets. `title` renders as a heading inside it. */
+/** level 0 renders the title as a plain paragraph (for panels that come before the page's h1). */
+interface Props { title?: string; level?: 0 | 2 | 3; id?: string; class?: string }
+const { title, level = 2, id, class: cls } = Astro.props;
+const H = (level ? `h${level}` : 'p') as 'h2' | 'h3' | 'p';
+---
+<section class:list={['panel', cls]} id={id}>
+  <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+  {title && <H class="panel-title">{title}</H>}
+  <slot />
+</section>

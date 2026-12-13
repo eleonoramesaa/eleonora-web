@@ -1,0 +1,123 @@
+---
+/**
+ * The capybara pet. Idles (blink loop), waves with a heart when petted, and waddles to the
+ * other side of its box every 2 minutes. With reduced motion it stays still and only
+ * switches to the waving pose briefly when petted.
+ *
+ * Sprite strips live in /public/img/sprite-*.png; frame sizes come from the slicing script.
+ */
+const SPRITES = {
+  idle: { src: '/img/sprite-idle.png', w: 85, h: 127, frames: 6, ms: 220 },
+  walk: { src: '/img/sprite-walk.png', w: 134, h: 92, frames: 6, ms: 120 },
+  wave: { src: '/img/sprite-wave.png', w: 114, h: 106, frames: 5, ms: 170 },
+};
+const SCALE = 0.62;
+---
+<div class="pet-box" data-sprites={JSON.stringify(SPRITES)} data-scale={SCALE}>
+  <button type="button" class="capy" aria-label="Pet the capybara"></button>
+  <p class="pet-hint" aria-live="polite">click to pet ♡</p>
+</div>
+
+<script>
+  type Sprite = { src: string; w: number; h: number; frames: number; ms: number };
+  const box = document.querySelector<HTMLElement>('.pet-box')!;
+  const capy = box.querySelector<HTMLButtonElement>('.capy')!;
+  const hint = box.querySelector<HTMLElement>('.pet-hint')!;
+  const sprites: Record<'idle' | 'walk' | 'wave', Sprite> = JSON.parse(box.dataset.sprites!);
+  const scale = Number(box.dataset.scale);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const WADDLE_EVERY = 2 * 60 * 1000;
+  const WADDLE_MS = 4500;
+  let state: 'idle' | 'walk' | 'wave' = 'idle';
+  let x = 0;              // left offset in px inside the box
+  let facing = 1;         // 1 = right, -1 = left (sprites face right)
+  let pets = 0;
+  let waveTimer = 0;
+
+  function show(name: keyof typeof sprites, loop = true) {
+    const s = sprites[name];
+    const w = Math.round(s.w * scale), h = Math.round(s.h * scale);
+    capy.style.width = `${w}px`;
+    capy.style.height = `${h}px`;
+    capy.style.backgroundImage = `url(${s.src})`;
+    capy.style.backgroundSize = `${w * s.frames}px ${h}px`;
+    capy.style.setProperty('--strip', `-${w * s.frames}px`);
+    capy.style.animation = still ? 'none' : `capy-play ${s.ms * s.frames}ms steps(${s.frames}) ${loop ? 'infinite' : '2'}`;
+    capy.style.backgroundPosition = '0 0';
+    capy.style.transform = `scaleX(${facing})`;
+  }
+
+  function maxX() {
+    return box.clientWidth - capy.offsetWidth - 8;
+  }
+
+  function place(px: number) {
+    x = Math.max(6, Math.min(px, maxX()));
+    capy.style.left = `${x}px`;
+  }
+
+  function idle() {
+    state = 'idle';
+    show('idle');
+  }
+
+  function wave() {
+    if (state === 'walk') return;
+    state = 'wave';
+    pets += 1;
+    hint.textContent = pets === 1 ? 'it likes you! ♡' : `pets: ${pets} ♡`;
+    show('wave', false);
+    clearTimeout(waveTimer);
+    const s = sprites.wave;
+    waveTimer = window.setTimeout(idle, still ? 900 : s.ms * s.frames * 2);
+  }
+
+  function waddle() {
+    if (still || state !== 'idle' || document.hidden) return;
+    state = 'walk';
+    const target = x < maxX() / 2 ? maxX() : 6;
+    facing = target > x ? 1 : -1;
+    show('walk');
+    capy.style.transition = `left ${WADDLE_MS}ms linear`;
+    place(target);
+    window.setTimeout(() => {
+      capy.style.transition = '';
+      facing = 1;
+      idle();
+    }, WADDLE_MS);
+  }
+
+  capy.addEventListener('click', wave);
+  idle();
+  place(12);
+  window.addEventListener('resize', () => place(x));
+  window.setInterval(waddle, WADDLE_EVERY);
+</script>
+
+<style>
+  .pet-box {
+    position: relative;
+    height: 118px;
+    background:
+      linear-gradient(180deg, transparent 72%, #c9ecb0 72%, #a9dc8c 100%),
+      linear-gradient(180deg, #dff7ff, #fff0f8);
+    box-shadow: inset 0 0 0 2px var(--line);
+    overflow: hidden;
+  }
+  .capy {
+    position: absolute;
+    bottom: 12px;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    cursor: pointer;
+  }
+  .capy:focus-visible { outline-offset: 0; }
+  .pet-hint {
+    position: absolute; right: 6px; top: 4px; margin: 0;
+    font-size: 12px; color: var(--ink-soft);
+  }
+</style>

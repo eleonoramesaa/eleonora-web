@@ -1,0 +1,64 @@
+---
+import { getEntry } from 'astro:content';
+import Frame from '../layouts/Frame.astro';
+import Panel from '../components/Panel.astro';
+import PageTitle from '../components/PageTitle.astro';
+const r = (await getEntry('resume', 'resume'))!.data;
+---
+<Frame title="Resume" description="Eleonora Mesa's resume: product management and software engineering.">
+  <PageTitle src="/img/title-resume.png" alt="Resume" height={90} />
+
+  <Panel>
+    <div class="head">
+      <h2 class="name">{r.name}</h2>
+      <p><a href={r.linkedin} rel="me noopener">linkedin.com/in/eleonoramesa</a></p>
+      <p class="summary">{r.summary}</p>
+    </div>
+  </Panel>
+
+  <Panel title="education">
+    {r.education.map((e) => (
+      <div class="item">
+        <div class="row"><h3>{e.school}</h3><span class="meta">{e.location}</span></div>
+        <div class="row"><span>{e.degree}{e.minor && <><br />{e.minor}</>}</span><span class="meta">{e.dates}</span></div>
+      </div>
+    ))}
+  </Panel>
+
+  {r.sections.map((s) => (
+    <Panel title={s.title}>
+      {s.items.map((it) => (
+        <div class="item">
+          <div class="row">
+            <h3>{it.org}</h3>
+            <span class="meta">{it.link ? <a href={it.link} rel="noopener">GitHub ↗</a> : it.location}</span>
+          </div>
+          <div class="row"><i>{it.role}</i><span class="meta">{it.dates}</span></div>
+          <ul>{it.bullets.map((b) => <li>{b}</li>)}</ul>
+        </div>
+      ))}
+    </Panel>
+  ))}
+
+  <Panel title="skills">
+    <dl class="skills">
+      {r.skills.map((s) => (<><dt>{s.label}</dt><dd>{s.items}</dd></>))}
+    </dl>
+  </Panel>
+</Frame>
+
+<style>
+  .head { text-align: center; }
+  .name { font-size: 30px; color: var(--heading); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+  .summary { margin-top: 8px !important; }
+  .item + .item { margin-top: 18px; padding-top: 14px; border-top: 2px dashed var(--dash); }
+  .row { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; align-items: baseline; }
+  h3 { font-size: 18px; }
+  ul { margin: 8px 0 0; padding-left: 22px; list-style: '✦ '; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--pink); }
+  .skills { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; }
+  .skills dt { font-weight: 600; color: var(--heading); }
+  .skills dd { margin: 0; }
+  @media (max-width: 560px) { .skills { grid-template-columns: 1fr; gap: 0; } .skills dd { margin-bottom: 10px; } }
+</style>

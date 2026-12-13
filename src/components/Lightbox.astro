@@ -1,0 +1,36 @@
+---
+/** One <dialog> per page; any .thumb[data-full] opens it. */
+---
+<dialog id="lightbox" aria-label="Photo viewer">
+  <form method="dialog"><button class="pbtn close" aria-label="Close photo">x close</button></form>
+  <img id="lightbox-img" alt="" />
+  <p id="lightbox-cap"></p>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('lightbox') as HTMLDialogElement;
+  const img = document.getElementById('lightbox-img') as HTMLImageElement;
+  const cap = document.getElementById('lightbox-cap') as HTMLParagraphElement;
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('.thumb[data-full]');
+    if (t) {
+      img.src = t.dataset.full!;
+      img.alt = t.dataset.alt ?? '';
+      cap.textContent = t.dataset.alt ?? '';
+      dlg.showModal();
+    } else if (e.target === dlg) dlg.close();
+  });
+</script>
+
+<style>
+  dialog {
+    border: 0; padding: 18px; max-width: min(92vw, 900px);
+    background: linear-gradient(180deg, var(--panel-1), var(--panel-2));
+    box-shadow: 0 0 0 3px var(--line), 0 0 0 6px #fff, 0 0 0 8px var(--line);
+  }
+  dialog::backdrop { background: rgb(90 31 92 / .55); }
+  dialog img { display: block; max-height: 75vh; width: auto; margin: 0 auto; box-shadow: 0 0 0 2px var(--line); }
+  dialog p { text-align: center; margin: 10px 0 0; font-size: 15px; }
+  form { text-align: right; }
+  .close { margin: 0 6px 12px; }
+</style>

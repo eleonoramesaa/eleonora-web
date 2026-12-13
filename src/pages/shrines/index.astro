@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Frame from '../../layouts/Frame.astro';
+import Panel from '../../components/Panel.astro';
+import PageTitle from '../../components/PageTitle.astro';
+const shrines = (await getCollection('shrines')).sort((a, b) => a.data.order - b.data.order);
+---
+<Frame title="Shrines" description="Little shrines to things Eleonora loves building.">
+  <PageTitle src="/img/title-shrines.png" alt="Shrines" height={100} />
+  <Panel>
+    <p>Little pages dedicated to things I pour my heart into. Pick one ✿</p>
+    <ul class="list">
+      {shrines.map((s) => (
+        <li>
+          <img class="px" src="/img/mini-flower.png" alt="" aria-hidden="true" />
+          <a href={`/shrines/${s.id}`}>{s.data.name}</a> <span class="meta">— {s.data.tagline}</span>
+        </li>
+      ))}
+    </ul>
+  </Panel>
+</Frame>
+
+<style>
+  .list { list-style: none; padding: 0; margin: 12px 0 0; }
+  .list li { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 19px; flex-wrap: wrap; }
+  .list img { width: 26px; height: auto; }
+</style>

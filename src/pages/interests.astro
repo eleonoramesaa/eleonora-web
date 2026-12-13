@@ -1,0 +1,53 @@
+---
+import { getEntry } from 'astro:content';
+import Frame from '../layouts/Frame.astro';
+import Panel from '../components/Panel.astro';
+import PageTitle from '../components/PageTitle.astro';
+const i = (await getEntry('interests', 'interests'))!.data;
+---
+<Frame title="Interests" description="What Eleonora is into right now.">
+  <PageTitle src="/img/title-interests.png" alt="Interests" height={90} />
+
+  <Panel title="☆ currently">
+    <ul class="now">
+      {i.currently.map((c) => (
+        <li><img class="px" src={c.icon} alt="" aria-hidden="true" /><b>{c.label}:</b> {c.value}</li>
+      ))}
+    </ul>
+  </Panel>
+
+  <Panel title="♡ favorites">
+    <div class="favs">
+      {i.favorites.map((f) => (
+        <div><h3>{f.label}</h3><ul>{f.items.map((x) => <li>{x}</li>)}</ul></div>
+      ))}
+    </div>
+  </Panel>
+
+  <Panel title="✿ hobbies">
+    <div class="hobbies">
+      {i.hobbies.map((h) => (
+        <div class="hobby">
+          {h.photo ? <img src={h.photo} alt={h.name} loading="lazy" /> : <div class="ph" aria-hidden="true">photo<br />coming soon</div>}
+          <h3>{h.name}</h3>
+          <p>{h.text}</p>
+        </div>
+      ))}
+    </div>
+  </Panel>
+</Frame>
+
+<style>
+  .now { list-style: none; margin: 0; padding: 0; }
+  .now li { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .now img { width: 26px; height: auto; flex: none; }
+  .now b { color: var(--heading); font-weight: 600; }
+  .favs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  h3 { font-size: 17px; color: var(--heading); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .favs ul { margin: 0; padding-left: 20px; list-style: '♡ '; }
+  .hobbies { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; }
+  .hobby img, .ph { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; margin-bottom: 8px;
+    box-shadow: 0 0 0 2px var(--line), 3px 3px 0 2px var(--line-dark); }
+  .ph { display: grid; place-items: center; text-align: center; font-size: 13px; color: var(--ink-soft);
+    background: repeating-linear-gradient(45deg, #fff4fa 0 8px, #ffe6f2 8px 16px); }
+</style>

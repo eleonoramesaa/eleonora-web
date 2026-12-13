@@ -1,0 +1,69 @@
+---
+import { getEntry } from 'astro:content';
+import Frame from '../layouts/Frame.astro';
+import Panel from '../components/Panel.astro';
+import PageTitle from '../components/PageTitle.astro';
+const p = (await getEntry('profile', 'profile'))!.data;
+---
+<Frame title="Contact" description="Send Eleonora a message.">
+  <PageTitle src="/img/title-contact.png" alt="Contact me" height={72} />
+
+  <Panel title="♡ say hi!">
+    <p>Recruiting, a project idea, or just want to talk capybaras? Send me a message and I'll get back to you.</p>
+    <form id="contact" method="post" action="/api/contact" novalidate>
+      <label for="name">your name</label>
+      <input id="name" name="name" required maxlength="100" autocomplete="name" />
+      <label for="email">your email</label>
+      <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" />
+      <label for="message">message</label>
+      <textarea id="message" name="message" required maxlength="5000" rows="6"></textarea>
+      <!-- Honeypot: hidden from people, bots fill it in. -->
+      <div class="hp" aria-hidden="true"><label for="website">website</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+      <button class="pbtn" type="submit">send ✉</button>
+      <p id="form-status" role="status" class="meta"></p>
+    </form>
+  </Panel>
+
+  <Panel title="☆ or find me here">
+    <p>
+      <a class="pbtn blue" href={p.linkedin} rel="me noopener">LinkedIn ↗</a>
+      <a class="pbtn" href={p.github} rel="me noopener">GitHub ↗</a>
+    </p>
+  </Panel>
+</Frame>
+
+<script>
+  const form = document.getElementById('contact') as HTMLFormElement;
+  const status = document.getElementById('form-status')!;
+  const params = new URLSearchParams(location.search);
+  if (params.get('sent')) status.textContent = 'Sent! Thank you ♡';
+  if (params.get('error')) status.textContent = 'Something went wrong. Please try again, or reach me on LinkedIn.';
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { status.textContent = 'Please fill in every field with a valid email.'; return; }
+    const btn = form.querySelector('button')!;
+    btn.disabled = true; status.textContent = 'sending…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) { form.reset(); status.textContent = 'Sent! Thank you ♡'; }
+      else status.textContent = data.error ?? 'Something went wrong. Please try again.';
+    } catch { status.textContent = 'Could not reach the server. Please try again, or reach me on LinkedIn.'; }
+    btn.disabled = false;
+  });
+</script>
+
+<style>
+  form { display: grid; gap: 4px; margin-top: 12px; }
+  label { font-weight: 600; color: var(--heading); margin-top: 8px; }
+  input, textarea {
+    font: 16px/1.4 var(--font); color: var(--ink); background: #fff;
+    border: 2px solid var(--line); padding: 8px 10px; width: 100%;
+    box-shadow: inset 2px 2px 0 #ffe0ef;
+  }
+  textarea { resize: vertical; }
+  button { justify-self: start; margin-top: 16px !important; }
+  button:disabled { opacity: .6; cursor: progress; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>

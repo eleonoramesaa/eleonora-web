@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import Frame from '../layouts/Frame.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Entry from '../components/Entry.astro';
+const items = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Frame title="Projects" description="Projects by Eleonora Mesa.">
+  <PageTitle src="/img/title-projects.png" alt="My projects" height={74} />
+  {items.map((e) => <Entry entry={e} />)}
+</Frame>

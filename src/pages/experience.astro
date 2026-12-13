@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import Frame from '../layouts/Frame.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Entry from '../components/Entry.astro';
+const items = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+---
+<Frame title="Experience" description="Eleonora Mesa's experience: Royal Caribbean, Akamai, Breakthrough Tech and WiCyS.">
+  <PageTitle src="/img/title-work.png" alt="Work experience" height={130} />
+  {items.map((e) => <Entry entry={e} />)}
+</Frame>

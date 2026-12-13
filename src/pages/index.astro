@@ -1,0 +1,56 @@
+---
+import { getEntry } from 'astro:content';
+import Frame from '../layouts/Frame.astro';
+import Panel from '../components/Panel.astro';
+import PageTitle from '../components/PageTitle.astro';
+const p = (await getEntry('profile', 'profile'))!.data;
+---
+<Frame>
+  <PageTitle src="/img/title-about.png" alt="About me" height={84} />
+
+  <Panel>
+    <div class="about">
+    <div class="photo">
+      {p.photo ? <img src={p.photo} alt={`Photo of ${p.name}`} /> : <div class="ph" role="img" aria-label="Photo coming soon">photo<br />coming soon ♡</div>}
+      <img class="px pin" src="/img/star-smiley.png" alt="" aria-hidden="true" />
+    </div>
+    <div>
+      <h2 class="panel-title">Welcome! ♡</h2>
+      <p>{p.welcome}</p>
+    </div>
+    </div>
+  </Panel>
+
+  <Panel title="☆ currently">
+    <dl class="now">
+      {p.currently.map((c) => (<><dt>{c.label}</dt><dd>{c.value}</dd></>))}
+    </dl>
+    <p class="cta">
+      <a class="pbtn yellow" href="/resume">Resume</a>
+      <a class="pbtn blue" href="/contact">Contact me</a>
+    </p>
+  </Panel>
+</Frame>
+
+<style>
+  .about { display: grid; grid-template-columns: 190px 1fr; gap: 22px; align-items: start; }
+  .photo { position: relative; }
+  .photo > img:first-child, .ph {
+    width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: #fff;
+    box-shadow: 0 0 0 3px var(--line), 0 0 0 6px #fff, 0 0 0 8px var(--line); transform: rotate(-2deg);
+  }
+  .ph { display: grid; place-items: center; text-align: center; color: var(--ink-soft);
+    background: repeating-linear-gradient(45deg, #fff4fa 0 8px, #ffe6f2 8px 16px); }
+  .pin { position: absolute; width: 46px; right: -16px; top: -18px; }
+  .now { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+  .now dt { color: var(--heading); font-weight: 600; }
+  .now dt::after { content: ':'; }
+  .now dd { margin: 0; }
+  .cta { margin-top: 16px !important; }
+  @media (max-width: 560px) {
+    .about { grid-template-columns: 1fr; }
+    .photo { max-width: 200px; margin: 6px auto 0; }
+    .now { grid-template-columns: 1fr; gap: 0; }
+    .now dd { margin-bottom: 8px; }
+  }
+</style>

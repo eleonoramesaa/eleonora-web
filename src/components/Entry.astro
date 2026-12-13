@@ -1,0 +1,25 @@
+---
+/** One Experience or Project panel: name, role, dates, summary, up to 4 photos, links. */
+import type { CollectionEntry } from 'astro:content';
+import Panel from './Panel.astro';
+import Photos from './Photos.astro';
+interface Props { entry: CollectionEntry<'experience'> | CollectionEntry<'projects'> }
+const { entry } = Astro.props;
+const e = entry.data;
+---
+<Panel id={entry.id}>
+  <h2 class="panel-title">{e.name}</h2>
+  <p class="meta">{e.role} · {e.dates}{e.location && ` · ${e.location}`}</p>
+  <p>{e.summary}</p>
+  <Photos photos={e.photos} placeholders={4} />
+  {e.links.length > 0 && (
+    <p class="links">
+      {e.links.map((l) => <a class="pbtn blue" href={l.href} rel="noopener">{l.label} ↗</a>)}
+    </p>
+  )}
+</Panel>
+
+<style>
+  .meta { margin-top: -6px !important; }
+  .links { margin: 18px 0 0 !important; }
+</style>
