@@ -14,7 +14,11 @@ const e = entry.data;
   {e.photos.length > 0 && <Photos photos={e.photos} placeholders={4} />}
   {e.links.length > 0 && (
     <p class="links">
-      {e.links.map((l) => <a class="pbtn blue" href={l.href} rel="noopener">{l.label} ↗</a>)}
+      {e.links.map((l) =>
+        l.href.startsWith('/')
+          ? <a class="pbtn" href={l.href}>{l.label}</a>
+          : <a class="pbtn blue" href={l.href} rel="noopener">{l.label} ↗</a>,
+      )}
     </p>
   )}
 </Panel>
