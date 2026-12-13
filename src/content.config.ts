@@ -67,7 +67,6 @@ const interests = defineCollection({
   loader: dir('interests'),
   schema: z.object({
     currently: z.array(z.object({ icon: z.string(), label: z.string(), value: z.string() })),
-    favorites: z.array(z.object({ label: z.string(), items: z.array(z.string()) })),
     hobbies: z.array(z.object({ name: z.string(), text: z.string(), photo: z.string().default('') })),
   }),
 });

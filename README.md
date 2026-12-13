@@ -23,7 +23,7 @@ Everything you'd edit is in `src/content/`. You never need to touch the componen
 | Experience panels | `src/content/experience/<name>.md` |
 | Projects | `src/content/projects/<name>.md` |
 | Shrines (About = the text under the `---`) | `src/content/shrines/<name>.md` |
-| Interests: currently, favorites, hobbies | `src/content/interests/interests.md` |
+| Interests: currently, hobbies | `src/content/interests/interests.md` |
 | Resume page | `src/content/resume/resume.md` |
 | Photos | `public/photos/<folder>/` |
 | Pixel art (decorations, titles, capybara sprites) | `public/img/` |

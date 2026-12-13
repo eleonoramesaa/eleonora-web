@@ -16,13 +16,6 @@ const i = (await getEntry('interests', 'interests'))!.data;
     </ul>
   </Panel>
 
-  <Panel title="♡ favorites">
-    <div class="favs">
-      {i.favorites.map((f) => (
-        <div><h3>{f.label}</h3><ul>{f.items.map((x) => <li>{x}</li>)}</ul></div>
-      ))}
-    </div>
-  </Panel>
 
   <Panel title="✿ hobbies">
     <div class="hobbies">
@@ -42,9 +35,7 @@ const i = (await getEntry('interests', 'interests'))!.data;
   .now li { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
   .now img { width: 26px; height: auto; flex: none; }
   .now b { color: var(--heading); font-weight: 600; }
-  .favs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
   h3 { font-size: 17px; color: var(--heading); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-  .favs ul { margin: 0; padding-left: 20px; list-style: '♡ '; }
   .hobbies { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; }
   .hobby img, .ph { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; margin-bottom: 8px;
     box-shadow: 0 0 0 2px var(--line), 3px 3px 0 2px var(--line-dark); }
