@@ -1,0 +1,43 @@
+---
+/** Presentation cards: cover slide + a button that opens the full PDF in a new tab. */
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+interface Props { items: { title: string; event?: string; cover: string; pdf: string }[] }
+const { items } = Astro.props;
+const size = (pdf: string) => {
+  try {
+    const mb = statSync(join(process.cwd(), 'public', pdf)).size / 1024 / 1024;
+    return `${mb < 10 ? mb.toFixed(1) : Math.round(mb)} MB`;
+  } catch {
+    return '';
+  }
+};
+---
+<div class="decks">
+  {items.map((d) => (
+    <article class="deck">
+      <a href={d.pdf} target="_blank" rel="noopener" class="cover" aria-label={`Open ${d.title} slides (PDF)`}>
+        <img src={d.cover} alt={`Title slide of ${d.title}`} loading="lazy" />
+      </a>
+      <h3>{d.title}</h3>
+      {d.event && <p class="meta">{d.event}</p>}
+      <a class="pbtn" href={d.pdf} target="_blank" rel="noopener">open slides ↗</a>
+      <p class="meta size">PDF{size(d.pdf) && ` · ${size(d.pdf)}`}</p>
+    </article>
+  ))}
+</div>
+
+<style>
+  .decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+  .deck { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .cover { align-self: stretch; }
+  .deck .pbtn { margin-top: auto; }
+  .cover { display: block; margin-bottom: 10px; box-shadow: 0 0 0 2px var(--line), 4px 4px 0 2px var(--line-dark); }
+  .cover img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .2s; }
+  .cover { overflow: hidden; }
+  .cover:hover img { transform: scale(1.04); }
+  h3 { font-size: 18px; color: var(--heading); }
+  .deck .meta { margin: 2px 0 6px !important; font-size: 14px; }
+  .size { margin-top: -4px !important; }
+  @media (prefers-reduced-motion: reduce) { .cover img { transition: none; } }
+</style>

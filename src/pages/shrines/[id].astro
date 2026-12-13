@@ -4,6 +4,8 @@ import Frame from '../../layouts/Frame.astro';
 import Panel from '../../components/Panel.astro';
 import PageTitle from '../../components/PageTitle.astro';
 import Photos from '../../components/Photos.astro';
+import InstagramSlideshow from '../../components/InstagramSlideshow.astro';
+import Presentations from '../../components/Presentations.astro';
 
 export async function getStaticPaths() {
   const shrines = await getCollection('shrines');
@@ -22,6 +24,18 @@ const s = shrine.data;
   <Panel title="gallery">
     <Photos photos={s.gallery} placeholders={3} wide />
   </Panel>
+
+  {s.presentations.length > 0 && (
+    <Panel title="✿ workshops I presented">
+      <Presentations items={s.presentations} />
+    </Panel>
+  )}
+
+  {s.instagram.length > 0 && (
+    <Panel title="✿ posts I made">
+      <InstagramSlideshow posts={s.instagram} />
+    </Panel>
+  )}
 
   <Panel title="links">
     {s.links.length > 0

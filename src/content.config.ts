@@ -37,6 +37,12 @@ const shrines = defineCollection({
     /** One line shown on the Shrines list. */
     tagline: z.string(),
     gallery: z.array(photo).default([]),
+    /** Instagram post URLs (instagram.com/p/... or /reel/...), shown as a slideshow of official embeds. */
+    instagram: z.array(z.string()).default([]),
+    /** Talks/workshops: a cover image plus the full slides as a PDF, both under /public. */
+    presentations: z
+      .array(z.object({ title: z.string(), event: z.string().optional(), cover: z.string(), pdf: z.string() }))
+      .default([]),
     links: z.array(link).default([]),
   }),
 });

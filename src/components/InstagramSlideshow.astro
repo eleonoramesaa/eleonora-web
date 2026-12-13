@@ -1,0 +1,116 @@
+---
+/**
+ * Slideshow of Instagram's official post embeds, one post at a time, with pixel prev/next
+ * buttons and dots. Instagram's embed script only loads once the slideshow scrolls into view.
+ * Without JavaScript, each slide is a plain "View this post on Instagram" link.
+ */
+interface Props { posts: string[] }
+const { posts } = Astro.props;
+// Keep only the clean permalink (drops ?utm_source and other tracking parameters).
+const clean = posts.map((u) => {
+  const m = u.match(/instagram\.com\/(p|reel|tv)\/([A-Za-z0-9_-]+)/);
+  return m ? `https://www.instagram.com/${m[1]}/${m[2]}/` : u;
+});
+---
+<div class="ig" data-count={clean.length}>
+  <div class="viewport" aria-roledescription="carousel" aria-label="Instagram posts I made for WiCS">
+    <div class="track">
+      {clean.map((url, i) => (
+        <div class="slide" role="group" aria-roledescription="slide" aria-label={`Post ${i + 1} of ${clean.length}`} aria-hidden={i === 0 ? undefined : 'true'}>
+          <blockquote class="instagram-media" data-instgrm-permalink={url} data-instgrm-version="14">
+            <a href={url} target="_blank" rel="noopener">View this post on Instagram ↗</a>
+          </blockquote>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="pbtn prev" aria-label="Previous post">◀</button>
+    <div class="dots">
+      {clean.map((_, i) => (
+        <button type="button" class:list={['dot', { on: i === 0 }]} aria-label={`Go to post ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>
+      ))}
+    </div>
+    <button type="button" class="pbtn next" aria-label="Next post">▶</button>
+  </div>
+  <p class="count meta" aria-live="polite">1 / {clean.length}</p>
+</div>
+
+<script>
+  declare global { interface Window { instgrm?: { Embeds: { process(): void } } } }
+
+  document.querySelectorAll<HTMLElement>('.ig').forEach((root) => {
+    const viewport = root.querySelector<HTMLElement>('.viewport')!;
+    const track = root.querySelector<HTMLElement>('.track')!;
+    const slides = [...root.querySelectorAll<HTMLElement>('.slide')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dot')];
+    const count = root.querySelector<HTMLElement>('.count')!;
+    let i = 0;
+
+    // Size the box to the post that's showing (posts have different heights, and
+    // Instagram resizes its iframes after they load).
+    const fit = () => { viewport.style.height = `${slides[i].offsetHeight}px`; };
+    const ro = new ResizeObserver(fit);
+    slides.forEach((s) => ro.observe(s));
+
+    function go(n: number) {
+      i = (n + slides.length) % slides.length;
+      track.style.transform = `translateX(-${i * 100}%)`;
+      slides.forEach((s, k) => (k === i ? s.removeAttribute('aria-hidden') : s.setAttribute('aria-hidden', 'true')));
+      // Hidden slides shouldn't be reachable by Tab.
+      slides.forEach((s, k) => s.querySelectorAll('a, iframe').forEach((el) => el.setAttribute('tabindex', k === i ? '0' : '-1')));
+      dots.forEach((d, k) => {
+        d.classList.toggle('on', k === i);
+        k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current');
+      });
+      count.textContent = `${i + 1} / ${slides.length}`;
+      fit();
+    }
+
+    root.querySelector('.prev')!.addEventListener('click', () => go(i - 1));
+    root.querySelector('.next')!.addEventListener('click', () => go(i + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') go(i - 1);
+      if (e.key === 'ArrowRight') go(i + 1);
+    });
+
+    // Load Instagram's script only when the slideshow is about to be seen.
+    const load = () => {
+      if (window.instgrm) return window.instgrm.Embeds.process();
+      const s = document.createElement('script');
+      s.src = 'https://www.instagram.com/embed.js';
+      s.async = true;
+      s.onload = () => { window.instgrm?.Embeds.process(); go(i); };
+      document.body.appendChild(s);
+    };
+    new IntersectionObserver((entries, obs) => {
+      if (entries.some((e) => e.isIntersecting)) { load(); obs.disconnect(); }
+    }, { rootMargin: '300px' }).observe(root);
+  });
+</script>
+
+<style>
+  .viewport { overflow: hidden; transition: height .3s ease; }
+  .track { display: flex; align-items: flex-start; transition: transform .35s ease; }
+  .slide { flex: 0 0 100%; min-width: 0; display: flex; justify-content: center; padding: 4px 2px 8px; }
+  .slide :global(.instagram-media), .slide :global(iframe.instagram-media) {
+    margin: 0 auto !important; max-width: 400px !important; width: 100% !important; min-width: 0 !important;
+    box-shadow: 0 0 0 2px var(--line), 4px 4px 0 2px var(--line-dark) !important; border-radius: 0 !important;
+  }
+  blockquote.instagram-media { background: #fff; padding: 40px 16px; text-align: center; }
+
+  .controls { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+  .controls .pbtn { padding: 7px 16px; }
+  .controls .pbtn::before, .controls .pbtn::after { content: none; }
+  .dots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .dot {
+    width: 14px; height: 14px; padding: 0; border: 0; cursor: pointer;
+    background: #fff; box-shadow: 0 0 0 2px var(--line);
+  }
+  .dot.on { background: var(--pink); }
+  .count { text-align: center; margin: 6px 0 0 !important; }
+
+  @media (prefers-reduced-motion: reduce) { .track, .viewport { transition: none; } }
+</style>
