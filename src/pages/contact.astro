@@ -9,7 +9,7 @@ const p = (await getEntry('profile', 'profile'))!.data;
   <PageTitle src="/img/title-contact.png" alt="Contact me" height={72} />
 
   <Panel title="♡ say hi!">
-    <p>Recruiting, a project idea, or just want to talk capybaras? Send me a message and I'll get back to you.</p>
+    <p>Recruiting, a project idea, or just want to talk? Send me a message and I'll get back to you.</p>
     <form id="contact" method="post" action="/api/contact" novalidate>
       <label for="name">your name</label>
       <input id="name" name="name" required maxlength="100" autocomplete="name" />
