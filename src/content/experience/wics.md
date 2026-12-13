@@ -11,6 +11,8 @@ summary: >
   workshop where attendees trained a neural network to read handwritten digits.
 photos:
   - { src: "/photos/wics/api-workshop.jpg", alt: "Eleonora and two WiCS officers at the API Fundamentals workshop" }
+  - { src: "/photos/wics/witcon-2026.jpg", alt: "Eleonora with a fellow attendee at WiTCON 2026" }
+  - { src: "/photos/wics/marketing-team.jpg", alt: "WiCS intro post for the Marketing and Communications team, with Eleonora as Director" }
 links:
   - { label: "Visit the shrine ✿", href: "/shrines/wics" }
 ---

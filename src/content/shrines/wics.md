@@ -4,8 +4,8 @@ name: Women in Computer Science
 tagline: Director of Marketing & Communications at FIU
 gallery:
   - { src: "/photos/wics/api-workshop.jpg", alt: "Eleonora and two WiCS officers at the API Fundamentals workshop" }
-  - { src: "", alt: "More WiCS photos coming soon" }
-  - { src: "", alt: "More WiCS photos coming soon" }
+  - { src: "/photos/wics/witcon-2026.jpg", alt: "Eleonora with a fellow attendee at WiTCON 2026" }
+  - { src: "/photos/wics/marketing-team.jpg", alt: "WiCS intro post for the Marketing and Communications team, with Eleonora as Director" }
 # Instagram posts I made for WiCS, shown as a slideshow. Use instagram.com/p/<code>/ links.
 instagram:
   - https://www.instagram.com/p/DdZcZ-PnflI/

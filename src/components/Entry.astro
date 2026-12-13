@@ -11,7 +11,7 @@ const e = entry.data;
   <h2 class="panel-title">{e.name}</h2>
   <p class="meta">{e.role} · {e.dates}{e.location && ` · ${e.location}`}</p>
   <p>{e.summary}</p>
-  {e.photos.length > 0 && <Photos photos={e.photos} placeholders={4} />}
+  {e.photos.length > 0 && <Photos photos={e.photos} />}
   {e.links.length > 0 && (
     <p class="links">
       {e.links.map((l) =>
