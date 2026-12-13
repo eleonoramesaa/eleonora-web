@@ -14,5 +14,5 @@ currently:
 linkedin: https://www.linkedin.com/in/eleonoramesa/
 github: https://github.com/eleonoramesaa
 # Paste a Spotify link here, e.g. https://open.spotify.com/playlist/...
-spotify: ""
+spotify: "https://open.spotify.com/album/3MROTtttK946gHaTkXeP8b"
 ---
