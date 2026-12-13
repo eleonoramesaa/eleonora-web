@@ -96,7 +96,8 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0; }
 .pbtn:active { transform: translateY(2px); box-shadow: 0 0 0 2px var(--c), 0 0 0 4px #fff2f8, 0 0 0 6px var(--c), 0 2px 0 6px var(--c-dark); }
 .pbtn.blue { --c: #5aaee0; --c-dark: #3b86bd; --bg1: #e2f7ff; --bg2: #c6ecfb; --text: #2a77b8; }
 .pbtn.yellow { --c: #e6c040; --c-dark: #c79a10; --bg1: #fff9d6; --bg2: #fff0a8; --text: #a57400; }
-.pbtn[aria-current='page'] { --bg1: #ff9ccd; --bg2: #fa60b3; --text: #fff; }
+/* !important: beats the per-button colors the sidebar sets inline. */
+.pbtn[aria-current='page'] { --bg1: #ff9ccd !important; --bg2: #fa60b3 !important; --text: #fff !important; }
 
 /* ---------- Pixel panel ---------- */
 .panel {
