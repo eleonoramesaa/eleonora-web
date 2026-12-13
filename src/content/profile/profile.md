@@ -1,7 +1,7 @@
 ---
 name: Eleonora Mesa
 # Put your photo in public/photos/me/ and set the path, e.g. /photos/me/me.jpg
-photo: ""
+photo: /photos/me/me.jpg
 welcome: >
   hii, welcome to my little corner of the web! I'm Eleonora, a Computer Science student
   at FIU who loves product. What gets me excited is finding a problem people deal with
