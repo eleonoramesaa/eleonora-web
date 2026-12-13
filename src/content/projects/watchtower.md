@@ -11,6 +11,8 @@ summary: >
 photos:
   - { src: "/photos/watchtower/poster.jpg", alt: "WiCyS WatchTower poster: keeps an eye on smart devices" }
   - { src: "/photos/watchtower/showcase.jpg", alt: "WatchTower showcase card with project description and team photo" }
+  - { src: "/photos/watchtower/team-leads.jpg", alt: "Eleonora and the two other WatchTower team leads holding challenge coins" }
+  - { src: "/photos/watchtower/team.jpg", alt: "The WatchTower team with the dashboard running on laptops" }
 links:
   - { label: "GitHub", href: "https://github.com/eleonoramesaa/WiCyS-WatchTower" }
 ---
