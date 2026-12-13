@@ -4,6 +4,9 @@ import Frame from '../layouts/Frame.astro';
 import Panel from '../components/Panel.astro';
 import PageTitle from '../components/PageTitle.astro';
 const r = (await getEntry('resume', 'resume'))!.data;
+const p = (await getEntry('profile', 'profile'))!.data;
+const site = Astro.site!.origin;
+const code = `<a href="${site}/"><img src="${site}/img/btn88-corner.png" alt="Eleonora's Corner" width="88" height="36"></a>`;
 ---
 <Frame title="Resume" description="Eleonora Mesa's resume: product management and software engineering.">
   <PageTitle src="/img/title-resume.png" alt="Resume" height={90} />
@@ -11,7 +14,10 @@ const r = (await getEntry('resume', 'resume'))!.data;
   <Panel>
     <div class="head">
       <h2 class="name">{r.name}</h2>
-      <p><a href={r.linkedin} rel="me noopener">linkedin.com/in/eleonoramesa</a></p>
+      <p class="find-me">
+        <a class="pbtn blue" href={p.linkedin} rel="me noopener">LinkedIn ↗</a>
+        <a class="pbtn" href={p.github} rel="me noopener">GitHub ↗</a>
+      </p>
       <p class="summary">{r.summary}</p>
     </div>
   </Panel>
@@ -45,12 +51,38 @@ const r = (await getEntry('resume', 'resume'))!.data;
       {r.skills.map((s) => (<><dt>{s.label}</dt><dd>{s.items}</dd></>))}
     </dl>
   </Panel>
+
+  <Panel title="☆ link to me!">
+    <p>Want to link to my corner? Grab my button ✿</p>
+    <p class="btn88"><img class="px" src="/img/btn88-corner.png" alt="Eleonora's Corner 88x31 button" width="88" height="36" /></p>
+    <label for="btn-code" class="meta">copy this code:</label>
+    <textarea id="btn-code" readonly rows="3">{code}</textarea>
+    <button type="button" class="pbtn yellow" id="copy-btn">copy code</button>
+    <span id="copy-status" class="meta" role="status"></span>
+  </Panel>
 </Frame>
+
+<script>
+  const btn = document.getElementById('copy-btn')!;
+  const area = document.getElementById('btn-code') as HTMLTextAreaElement;
+  const status = document.getElementById('copy-status')!;
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(area.value); status.textContent = 'copied! ♡'; }
+    catch { area.select(); status.textContent = 'press Ctrl/Cmd + C to copy'; }
+  });
+</script>
 
 <style>
   .head { text-align: center; }
   .name { font-size: 30px; color: var(--heading); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
   .summary { margin-top: 8px !important; }
+  .find-me { margin-top: 8px !important; }
+  .btn88 img { width: 88px; height: auto; }
+  textarea {
+    display: block; width: 100%; margin: 4px 0 6px; resize: none;
+    font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--ink);
+    background: #fff; border: 2px solid var(--line); padding: 8px;
+  }
   .item + .item { margin-top: 18px; padding-top: 14px; border-top: 2px dashed var(--dash); }
   .row { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; align-items: baseline; }
   h3 { font-size: 18px; }
