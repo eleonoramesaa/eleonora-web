@@ -1,7 +1,7 @@
 ---
 /**
  * The capybara pet. Idles (blink loop), waves with a heart when petted, and waddles to the
- * other side of its box every 2 minutes. With reduced motion it stays still and only
+ * other side of its box every 25 seconds. With reduced motion it stays still and only
  * switches to the waving pose briefly when petted.
  *
  * Sprite strips live in /public/img/sprite-*.png; frame sizes come from the slicing script.
@@ -27,7 +27,7 @@ const SCALE = 0.62;
   const scale = Number(box.dataset.scale);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const WADDLE_EVERY = 2 * 60 * 1000;
+  const WADDLE_EVERY = 25 * 1000;
   const WADDLE_MS = 4500;
   let state: 'idle' | 'walk' | 'wave' = 'idle';
   let x = 0;              // left offset in px inside the box
